@@ -271,7 +271,7 @@ footer .nav-link:hover {
   opacity: 0.3;  /* slightly transparent overlay */
 }
 
-/* Gradient overlay */
+/* Gradient overlay (always visible, stronger on hover) */
 .project-card::before {
   content: "";
   position: absolute;
@@ -279,13 +279,38 @@ footer .nav-link:hover {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent 60%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent 65%);
+  opacity: 1; /* always visible */
+  transition: background 0.3s ease;
   z-index: 1;
 }
 
-/* Show gradient on hover */
+/* Make gradient darker on hover */
 .project-card:hover::before {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 60%);
+}
+
+/* 🔹 Page transition animations */
+body {
+  overflow-x: hidden;
+  transform: translateX(0);
+  opacity: 1;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+/* When leaving (slide out to the left) */
+body.slide-out {
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+/* When entering (start off-screen to the right) */
+body.pre-enter {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+body.enter {
+  transform: translateX(0);
   opacity: 1;
 }

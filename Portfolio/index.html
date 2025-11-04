@@ -6,16 +6,38 @@
   <title>Ruben Wolters | Portfolio</title>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
+<script>
+  // Add entry animation
+  document.body.classList.add('pre-enter');
+  window.addEventListener('load', () => {
+    requestAnimationFrame(() => {
+      document.body.classList.remove('pre-enter');
+      document.body.classList.add('enter');
+    });
+  });
+
+  // Handle smooth transition when navigating
+  document.querySelectorAll('a').forEach(link => {
+    if (link.hostname === window.location.hostname && !link.href.includes('#')) {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const href = link.getAttribute('href');
+        document.body.classList.add('slide-out');
+        setTimeout(() => {
+          window.location.href = href;
+        }, 500); // Matches the CSS transition time
+      });
+    }
+  });
+</script>
 <body>
   <header>
     <h1>Ruben Wolters</h1>
     <p>Game Developer & Embedded Engineer</p>
   </header>
 
-  <!-- 👇 Here's the main section that lists your projects -->
+  
   <main class="project-grid">
-
-    <!-- ✅ Add the project one link here -->
     <a href="projects/project1.html" class="project-card">
   <div class="card-image" style="background-image: url('assets/images/unnamed.png');"></div>
   <div class="card-info">
@@ -32,7 +54,6 @@
   </div>
 </a>
 
-    <!-- You can add more projects or placeholders below -->
     <a href="#" class="project-card coming-soon">
       <div class="overlay"></div>
       <h2>Coming Soon</h2>

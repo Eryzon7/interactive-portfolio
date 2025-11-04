@@ -6,6 +6,30 @@
   <title>Project Two | Ruben Wolters</title>
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
+<script>
+  // Add entry animation
+  document.body.classList.add('pre-enter');
+  window.addEventListener('load', () => {
+    requestAnimationFrame(() => {
+      document.body.classList.remove('pre-enter');
+      document.body.classList.add('enter');
+    });
+  });
+
+  // Handle smooth transition when navigating
+  document.querySelectorAll('a').forEach(link => {
+    if (link.hostname === window.location.hostname && !link.href.includes('#')) {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const href = link.getAttribute('href');
+        document.body.classList.add('slide-out');
+        setTimeout(() => {
+          window.location.href = href;
+        }, 500); // Matches the CSS transition time
+      });
+    }
+  });
+</script>
 <body>
   <header class="project-header">
     <h1>Project Two: Life-sized R2D2</h1>
